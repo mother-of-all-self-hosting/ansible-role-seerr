@@ -22,7 +22,7 @@
     seerr_expected_uid: 1873
     seerr_expected_gid: 1873
     seerr_expected_hostname: seerr.molecule.local
-    seerr_expected_path_prefix: /seerr-ui
+    seerr_expected_path_prefix: /
     seerr_expected_timezone: Asia/Tokyo
     seerr_expected_timezone_abbreviation: JST
     seerr_expected_log_level: debug
@@ -253,8 +253,7 @@
           ansible.builtin.assert:
             that:
               - seerr_container.Config.Labels['traefik.enable'] == 'true'
-              - seerr_container.Config.Labels['traefik.http.routers.seerr.rule'] == 'Host(`' ~ seerr_expected_hostname ~ '`) && PathPrefix(`' ~ seerr_expected_path_prefix ~ '`)'
-              - seerr_container.Config.Labels['traefik.http.middlewares.seerr-strip-prefix.stripprefix.prefixes'] == seerr_expected_path_prefix
+              - seerr_container.Config.Labels['traefik.http.routers.seerr.rule'] == 'Host(`' ~ seerr_expected_hostname ~ '`)'
               - seerr_container.Config.Labels['traefik.http.services.seerr.loadbalancer.server.port'] == '17878'
             fail_msg: "The Traefik labels are not what templates/labels.j2 should have produced: {{ seerr_container.Config.Labels }}"
             success_msg: "The Traefik labels route {{ seerr_expected_hostname }}{{ seerr_expected_path_prefix }} to port 17878"

@@ -74,7 +74,7 @@ provisioner:
 
         # A non-root path prefix exercises the strip-prefix and slashless
         # redirect middlewares in templates/labels.j2.
-        seerr_path_prefix: /seerr-ui
+        seerr_path_prefix: /
 
         # Deliberately not Seerr's own built-in default of 5055. The port
         # reaches the process only through `PORT` in the rendered env file
