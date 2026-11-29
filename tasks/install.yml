@@ -84,6 +84,8 @@
     seerr_restart_necessary: >-
       {{
         seerr_support_files_result.changed | default(false)
+        or seerr_network_creation_result_ansible_module.changed | default(false)
+        or seerr_network_creation_result_command.changed | default(false)
         or seerr_systemd_service_result.changed | default(false)
         or seerr_container_image_pull_result.changed | default(false)
       }}
