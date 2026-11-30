@@ -19,7 +19,7 @@ seerr_data_path: "{{ seerr_base_path }}/data"
 # renovate: datasource=docker depName=ghcr.io/seerr-team/seerr versioning=semver
 seerr_version: v3.5.1
 
-seerr_arch: amd64
+seerr_architecture: amd64
 
 seerr_uid: ""
 seerr_gid: ""
