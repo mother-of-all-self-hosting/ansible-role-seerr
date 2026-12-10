@@ -227,7 +227,7 @@ seerr_container_cleanup_command: |
   exit 1
 
 # Specify the timezone
-seerr_environment_variables_tz: 'Etc/UTC'
+seerr_environment_variables_tz: UTC
 
 # Specify the log level
 seerr_environment_variables_log_level: debug
