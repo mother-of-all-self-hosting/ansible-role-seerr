@@ -19,13 +19,13 @@
     # here rather than read back out of the inventory, so that a verify run
     # compares the running container against something stated, not against
     # whatever the scenario happens to say at the time.
-    seerr_expected_uid: 1873
-    seerr_expected_gid: 1873
-    seerr_expected_hostname: seerr.molecule.local
-    seerr_expected_path_prefix: /
-    seerr_expected_timezone: Asia/Tokyo
-    seerr_expected_timezone_abbreviation: JST
-    seerr_expected_log_level: debug
+    seerr_verify_uid: 1873
+    seerr_verify_gid: 1873
+    seerr_verify_hostname: seerr.molecule.local
+    seerr_verify_path_prefix: /
+    seerr_verify_timezone: Asia/Tokyo
+    seerr_verify_timezone_abbreviation: JST
+    seerr_verify_log_level: debug
 
     seerr_verify_units:
       - seerr.service
@@ -217,16 +217,16 @@
         - name: Assert that the role's timezone reached the container environment
           ansible.builtin.assert:
             that:
-              - ('TZ=' ~ seerr_expected_timezone) in seerr_container.Config.Env
-            fail_msg: "templates/env.j2 did not put TZ={{ seerr_expected_timezone }} on the container"
-            success_msg: "The container environment carries TZ={{ seerr_expected_timezone }}"
+              - ('TZ=' ~ seerr_verify_timezone) in seerr_container.Config.Env
+            fail_msg: "templates/env.j2 did not put TZ={{ seerr_verify_timezone }} on the container"
+            success_msg: "The container environment carries TZ={{ seerr_verify_timezone }}"
 
         - name: Assert that the role's log level reached the container environment
           ansible.builtin.assert:
             that:
-              - ('LOG_LEVEL=' ~ seerr_expected_log_level) in seerr_container.Config.Env
-            fail_msg: "templates/env.j2 did not put LOG_LEVEL={{ seerr_expected_log_level }} on the container"
-            success_msg: "The container environment carries LOG_LEVEL={{ seerr_expected_log_level }}"
+              - ('LOG_LEVEL=' ~ seerr_verify_log_level) in seerr_container.Config.Env
+            fail_msg: "templates/env.j2 did not put LOG_LEVEL={{ seerr_verify_log_level }} on the container"
+            success_msg: "The container environment carries LOG_LEVEL={{ seerr_verify_log_level }}"
 
         - name: Assert that the container image is the pinned version
           ansible.builtin.assert:
@@ -253,10 +253,10 @@
           ansible.builtin.assert:
             that:
               - seerr_container.Config.Labels['traefik.enable'] == 'true'
-              - seerr_container.Config.Labels['traefik.http.routers.seerr.rule'] == 'Host(`' ~ seerr_expected_hostname ~ '`)'
+              - seerr_container.Config.Labels['traefik.http.routers.seerr.rule'] == 'Host(`' ~ seerr_verify_hostname ~ '`)'
               - seerr_container.Config.Labels['traefik.http.services.seerr.loadbalancer.server.port'] == '17878'
             fail_msg: "The Traefik labels are not what templates/labels.j2 should have produced: {{ seerr_container.Config.Labels }}"
-            success_msg: "The Traefik labels route {{ seerr_expected_hostname }}{{ seerr_expected_path_prefix }} to port 17878"
+            success_msg: "The Traefik labels route {{ seerr_verify_hostname }}{{ seerr_verify_path_prefix }} to port 17878"
 
         - name: Assert that the additional labels and extra arguments reached the container
           ansible.builtin.assert:
@@ -282,13 +282,13 @@
         - name: Assert that the Seerr process runs in the role's timezone, as the role's user
           ansible.builtin.assert:
             that:
-              - seerr_process_identity.stdout_lines[0] == seerr_expected_timezone_abbreviation
-              - seerr_process_identity.stdout_lines[1] == seerr_expected_uid | string
-              - seerr_process_identity.stdout_lines[2] == seerr_expected_gid | string
+              - seerr_process_identity.stdout_lines[0] == seerr_verify_timezone_abbreviation
+              - seerr_process_identity.stdout_lines[1] == seerr_verify_uid | string
+              - seerr_process_identity.stdout_lines[2] == seerr_verify_gid | string
             fail_msg: >-
               The container reports zone/uid/gid {{ seerr_process_identity.stdout_lines }},
-              expected [{{ seerr_expected_timezone_abbreviation }},
-              {{ seerr_expected_uid }}, {{ seerr_expected_gid }}]
+              expected [{{ seerr_verify_timezone_abbreviation }},
+              {{ seerr_verify_uid }}, {{ seerr_verify_gid }}]
             success_msg: >-
               The Seerr process runs in {{ seerr_process_identity.stdout_lines[0] }}
               as {{ seerr_process_identity.stdout_lines[1] }}:{{ seerr_process_identity.stdout_lines[2] }}
