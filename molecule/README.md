@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -57,6 +57,10 @@ Here is a synopsis of what a successful run proves. Check the scenario itself fo
 - Seerr runs in `seerr_environment_variables_tz` and logs at `seerr_environment_variables_log_level`
 - `seerr_container_additional_volumes_custom` reaches the container as a read-only mount, the additional container labels reach it
 - The rendered `env` and `labels` files are `0640` and the data path is `0750`, both owned by `seerr_uid`:`seerr_gid`
+
+### `default-stale-container`
+
+Tests that Seerr is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
