@@ -31,6 +31,20 @@ traefik.http.middlewares.{{ seerr_identifier }}-strip-prefix.stripprefix.prefixe
 {% set middlewares = middlewares + [seerr_identifier + '-strip-prefix'] %}
 {% endif %}
 
+{% if seerr_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in seerr_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ seerr_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [seerr_identifier + '-add-request-headers'] %}
+{% endif %}
+
+{% if seerr_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in seerr_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ seerr_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [seerr_identifier + '-add-response-headers'] %}
+{% endif %}
+
 traefik.http.routers.{{ seerr_identifier }}.rule={{ seerr_container_labels_traefik_rule }}
 {% if seerr_container_labels_traefik_priority | int > 0 %}
 traefik.http.routers.{{ seerr_identifier }}.priority={{ seerr_container_labels_traefik_priority }}
